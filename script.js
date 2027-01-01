@@ -68,11 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // DESKTOP ICONS: open on double-click (mouse), tap (touch), or Enter/Space (keyboard)
-  const isTouchDevice = window.matchMedia(
-    "(hover: none), (pointer: coarse)"
-  ).matches;
-
+  // DESKTOP ICONS: open on single click, tap, or Enter/Space (keyboard)
   document.querySelectorAll(".desktop .icon[data-app]").forEach((icon) => {
     const id = icon.dataset.app;
     const name =
@@ -85,11 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       openApp(id, name);
     };
 
-    if (isTouchDevice) {
-      icon.addEventListener("click", activate);
-    } else {
-      icon.addEventListener("dblclick", activate);
-    }
+    icon.addEventListener("click", activate);
 
     icon.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") activate(e);
@@ -434,8 +426,8 @@ function openApp(id, name) {
       MAX_OFFSET_INDEX
     );
 
-    win.style.left = `${BASE_LEFT + offsetIndex * STEP}px`;
-    win.style.top = `${BASE_TOP + offsetIndex * STEP}px`;
+    win.style.left = window.innerWidth <= 600 ? "20px" : `${BASE_LEFT + offsetIndex * STEP}px`;
+    win.style.top = window.innerWidth <= 600 ? "10px" : `${BASE_TOP + offsetIndex * STEP}px`;
   }
 
   win.style.display = "flex";
