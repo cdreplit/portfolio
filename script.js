@@ -407,7 +407,7 @@ function openApp(id, name) {
     getComputedStyle(win).display === "none";
 
   const BASE_LEFT = 150;
-  const BASE_TOP = 100;
+  const BASE_TOP = 10;
   const STEP = 20;
   const MAX_OFFSET_INDEX = 5;
 
@@ -427,7 +427,7 @@ function openApp(id, name) {
     );
 
     win.style.left = window.innerWidth <= 600 ? "20px" : `${BASE_LEFT + offsetIndex * STEP}px`;
-    win.style.top = window.innerWidth <= 600 ? "10px" : `${BASE_TOP + offsetIndex * STEP}px`;
+    win.style.top = window.innerWidth <= 600 ? "10px" : `${BASE_TOP}px`;
   }
 
   win.style.display = "flex";
@@ -545,10 +545,10 @@ function maximizeWindow(id) {
     win.style.width = "";
     win.style.height = "";
     win.style.left = win._restoreLeft ?? "150px";
-    win.style.top = win._restoreTop ?? "100px";
+    win.style.top = win._restoreTop ?? "10px";
   } else {
     win._restoreLeft = win.style.left || "150px";
-    win._restoreTop = win.style.top || "100px";
+    win._restoreTop = win.style.top || "10px";
     win.classList.add("maximized");
   }
 }
