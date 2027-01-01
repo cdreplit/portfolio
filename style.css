@@ -352,6 +352,7 @@ body {
   gap: 12px;
   padding: 8px 8px 56px 8px;
   max-width: 860px;
+  width: 88%;
   margin-left: auto;
   margin-right: auto;
 }
@@ -456,6 +457,70 @@ body {
   object-fit: contain;
   image-rendering: pixelated;
   flex: 0 0 auto;
+}
+
+/* White panel fills the whole About window, even when content is short */
+.about-portfolio {
+  min-height: 100%;
+}
+
+/* "How to use this site" notice */
+.about-tip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #ffffe1;
+  border: 2px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.about-tip strong {
+  color: var(--accent);
+}
+
+/* Shorter screens: smaller photos so the story and tip fit without scrolling */
+@media (max-height: 720px) and (min-width: 600px) {
+  .about-photos {
+    width: 75%;
+    padding-bottom: 32px;
+  }
+
+  .about-text {
+    margin-top: 4px;
+    padding-bottom: 0;
+  }
+
+  .about-header {
+    margin-bottom: 6px;
+  }
+}
+
+/* About window ends right below the quick tip */
+#about-window {
+  height: auto;
+  min-height: 0;
+}
+
+#about-window .window-content {
+  flex: 1 1 auto;
+}
+
+/* Phones: tighter About window */
+@media (max-width: 600px) {
+  .about-photos {
+    padding-bottom: 24px;
+  }
+
+  .about-text {
+    margin-top: 0;
+    padding: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .about-header {
+    margin-bottom: 6px;
+  }
 }
 
 #about-window.window.maximized .about-text {
