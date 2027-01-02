@@ -1373,3 +1373,31 @@ body {
   font-size: 14px;
   padding: 6px 22px;
 }
+
+/* Bigger, taller About Me photos */
+#about-window .about-photos {
+  width: 94%;
+  padding: 4px 8px 20px;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 18px;
+}
+
+#about-window .about-photo-frame img {
+  aspect-ratio: 4 / 5;
+  object-position: center;
+}
+
+#about-window .about-photo--left {
+  transform: rotate(-8deg) translateY(6px);
+}
+
+#about-window .about-photo--right {
+  transform: rotate(8deg) translateY(6px);
+}
+
+/* Desktop: photos scale with screen height so the text still fits */
+@media (min-width: 601px) {
+  #about-window .about-photos {
+    width: min(94%, max(380px, calc((100vh - 400px) * 2)));
+  }
+}
